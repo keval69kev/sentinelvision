@@ -7,7 +7,7 @@
 
 window.SENTINEL_CONFIG = {
   brandName: 'SentinelVision',
-  domain: 'https://keval69kev.github.io/sentinelvision',
+  domain: 'https://sentinelvision.in',
 
   // Indian WhatsApp Business number (country code + 10 digits, no + or spaces)
   whatsappNumber: '918866640678',
