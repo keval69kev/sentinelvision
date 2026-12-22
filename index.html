@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SentinelVision — On-Premises AI Video Analytics for Indian Factories, Warehouses &amp; Pharma CCTV</title>
+  <meta name="description" content="On-premises GPU edge analytics for existing CP Plus, Prama, Sparsh, Matrix &amp; Hikvision CCTV. Indian Gate &amp; Weighbridge ANPR, Factory EHS safety, Pharma GMP 21 CFR Part 11 SHA-256 audit logs, Warehouse dock delays &amp; 30-day camera uptime monitoring.">
+  <meta name="keywords" content="on-premise AI video analytics India, CCTV AI software Gujarat, weighbridge ANPR software India, factory PPE detection CCTV, pharma GMP 21 CFR Part 11 CCTV audit trail, STQC CCTV AI analytics, CP Plus AI analytics edge box, warehouse dock delay CCTV AI, QSR kitchen hygiene AI India">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://keval69kev.github.io/sentinelvision/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SentinelVision">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="https://keval69kev.github.io/sentinelvision/">
+  <meta property="og:title" content="SentinelVision — On-Premises AI Vision for Industrial &amp; Regulated CCTV">
+  <meta property="og:description" content="Gate &amp; Weighbridge ANPR, Factory EHS, Pharma GMP SHA-256 Audit Logs, Warehouse Dock Delays &amp; 30-Day Camera Uptime Proof. Zero camera replacement.">
+  <meta property="og:image" content="https://keval69kev.github.io/sentinelvision/assets/hero-industrial-gate.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SentinelVision — On-Premises AI Video Analytics for Indian Factories &amp; Pharma">
+  <meta name="twitter:description" content="Zero camera replacement. 100% on-prem GPU edge analytics with SHA-256 audit logs and 30-day camera health proof.">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://keval69kev.github.io/sentinelvision/#org",
+        "name": "SentinelVision",
+        "url": "https://keval69kev.github.io/sentinelvision/",
+        "logo": "https://keval69kev.github.io/sentinelvision/favicon.svg",
+        "description": "On-premises AI video analytics edge platform for Indian factories, weighbridges, pharmaceutical GMP plants, warehouses, cold storage, and central kitchens.",
+        "email": "mehtakeval14@gmail.com",
+        "telephone": "+91-88666-40678",
+        "areaServed": ["IN", "Gujarat", "Maharashtra", "Telangana", "Tamil Nadu", "Delhi NCR", "Karnataka"]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "SentinelVision Edge AI Video Analytics Platform",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Linux (Ubuntu LTS / NVIDIA TensorRT), Windows Docker",
+        "publisher": { "@id": "https://keval69kev.github.io/sentinelvision/#org" },
+        "offers": {
+          "@type": "AggregateOffer",
+          "lowPrice": "500",
+          "highPrice": "1200",
+          "priceCurrency": "INR",
+          "offerCount": "3"
+        },
+        "featureList": [
+          "Indian HSRP & Commercial Yellow/Black Plate ANPR",
+          "Weighbridge & Gate Vehicle Counting and Dwell Tracking",
+          "Factory EHS PPE, Forklift Proximity, Danger Zone & Smoke Alerts",
+          "Pharma GMP Schedule M & 21 CFR Part 11 SHA-256 Hash-Chained Audit Logs",
+          "30-Day ClickHouse Camera Health & Uptime Diagnostics",
+          "Human-in-the-Loop (HITL) Verification & Alert SLA Triage",
+          "Single-Session RTSP/TCP Ingest with WebRTC Live Wall (STQC Camera Ready)"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need to replace my existing CP Plus, Prama, Hikvision, or Dahua CCTV cameras?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. SentinelVision is camera-agnostic and connects to any STQC-certified or legacy IP/NVR camera supporting RTSP or ONVIF, opening strictly one upstream RTSP/TCP session per camera so your NVR never overloads."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does SentinelVision upload our factory or cleanroom CCTV footage to the cloud?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Video decoding and NVIDIA TensorRT inference run 100% locally on an on-premises Edge Appliance inside your plant LAN or OT VLAN."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can we verify accuracy before granting plant LAN access?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Send a 2-minute MP4 recording from your gate, weighbridge, or shop-floor camera. We run it on our real GPU pipeline and return an accuracy report within 24 hours at zero cost."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="top-strip">
+    <strong>Founding Site Program (India):</strong> First 3 plants or warehouses receive a 14-day loaner Edge Box and 50% off Year-1 licensing.
+    <a href="#clip-audit">Request 2-Min Clip Audit</a>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </span>
+        <span>SentinelVision</span>
+      </a>
+
+      <div class="nav-links">
+        <div class="nav-dropdown">
+          <a href="#solutions" class="nav-link">Solutions</a>
+          <div class="nav-dropdown-menu">
+            <a class="nav-dropdown-item" href="solutions/weighbridge-gate-anpr.html">
+              <strong>Gate, Weighbridge &amp; Yard ANPR</strong>
+              <span>Commercial Indian plates, truck counts &amp; anti-collusion logs</span>
+            </a>
+            <a class="nav-dropdown-item" href="solutions/factory-ehs-safety.html">
+              <strong>Factory EHS &amp; Plant Safety</strong>
+              <span>PPE compliance, forklift proximity, danger zones &amp; smoke</span>
+            </a>
+            <a class="nav-dropdown-item" href="solutions/pharma-gmp-compliance.html">
+              <strong>Pharma GMP &amp; Cleanroom QA</strong>
+              <span>Schedule M &amp; 21 CFR Part 11 SHA-256 audit chains</span>
+            </a>
+            <a class="nav-dropdown-item" href="solutions/warehouse-cold-storage.html">
+              <strong>Warehouses, 3PL &amp; Cold Storage</strong>
+              <span>Dock dwell timers, cold-room doors &amp; yard flow</span>
+            </a>
+            <a class="nav-dropdown-item" href="solutions/qsr-central-kitchens.html">
+              <strong>Central Kitchens &amp; QSR</strong>
+              <span>FSSAI hygiene SOPs &amp; aggregator queue analytics</span>
+            </a>
+          </div>
+        </div>
+        <a href="#console" class="nav-link">Console</a>
+        <a href="#hardware" class="nav-link">Edge Box</a>
+        <a href="stqc-camera-compatibility.html" class="nav-link">STQC Cameras</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="partners.html" class="nav-link">Integrators</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="portal.html" class="btn btn-outline btn-sm hide-mobile">Interactive Sandbox</a>
+        <a href="#clip-audit" class="btn btn-primary btn-sm">Free 2-Min Clip Audit</a>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="solutions/weighbridge-gate-anpr.html">Gate, Weighbridge &amp; Yard ANPR</a>
+      <a href="solutions/factory-ehs-safety.html">Factory EHS &amp; Plant Safety</a>
+      <a href="solutions/pharma-gmp-compliance.html">Pharma GMP Compliance</a>
+      <a href="solutions/warehouse-cold-storage.html">Warehouses &amp; Cold Storage</a>
+      <a href="solutions/qsr-central-kitchens.html">Central Kitchens &amp; QSR</a>
+      <a href="stqc-camera-compatibility.html">STQC &amp; Camera Compatibility</a>
+      <a href="partners.html">CCTV System Integrator Program</a>
+      <a href="portal.html">Interactive Sandbox</a>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- Asymmetric Split Hero -->
+    <header class="hero">
+      <div class="container">
+        <div class="hero-split">
+          <div>
+            <div class="eyebrow">On-Premises GPU Video Intelligence · India</div>
+            <h1 class="hero-title">Audit-grade vision over the CCTV you already own.</h1>
+            <p class="hero-subtitle">
+              SentinelVision deploys inside your plant LAN over existing <strong>CP Plus, Prama, Sparsh, Matrix, and Hikvision</strong> cameras. Automate weighbridge ANPR, shop-floor EHS safety, and cleanroom compliance—backed by <strong>SHA-256 hash-chained audit logs</strong> and <strong>30-day camera uptime diagnostics</strong>.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#clip-audit" class="btn btn-primary btn-lg">Test on 2 Mins of Your Footage</a>
+              <a href="#" data-wa="Hi SentinelVision, I'd like to send a 2-minute CCTV clip from our facility for a free accuracy & uptime audit." class="btn btn-secondary btn-lg">WhatsApp a Sample Clip</a>
+            </div>
+
+            <div class="hero-trust-row">
+              <span class="hero-trust-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                Zero cloud video upload (DPDP ready)
+              </span>
+              <span class="hero-trust-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                1 RTSP/TCP session per camera
+              </span>
+              <span class="hero-trust-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                Face recognition off by default
+              </span>
+            </div>
+          </div>
+
+          <!-- Precision Hero Visual Frame -->
+          <div class="inspection-frame" aria-label="SentinelVision live weighbridge inspection preview">
+            <div class="frame-topbar">
+              <span class="frame-live-dot">GATE-01 · WEIGHBRIDGE PAD #1</span>
+              <span>NVDEC + TRITON TRT · 14.2 ms</span>
+            </div>
+            <div class="frame-visual">
+              <img src="assets/hero-industrial-gate.jpg" alt="Indian commercial truck positioned on a modern industrial factory weighbridge pad under overhead gate LED lights" width="1376" height="768">
+              <div class="frame-hud-overlay">
+                <div class="hud-box" style="left:24%;top:38%;width:30%;height:37%;">
+                  <span class="hud-tag">COMMERCIAL TRUCK · TRACK #418</span>
+                </div>
+                <div class="hud-box amber" style="left:45.8%;top:66.2%;width:6.4%;height:5.8%;">
+                  <span class="hud-tag" style="top:auto;bottom:-22px;">PLATE 0.984</span>
+                </div>
+              </div>
+            </div>
+            <div class="frame-telemetry" style="gap:8px;padding:12px 14px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="plate-readout" style="font-size:13px;" aria-label="Detected Indian commercial plate GJ 01 BT 4829">
+                  <span class="ind-band">IND</span>GJ 01 BT 4829
+                </div>
+                <div class="mono" style="font-size:10.5px;color:#98a2b3;">YELLOW HSRP · 14.2s</div>
+              </div>
+              <div class="mono" style="font-size:10.5px;color:#75e0a7;">
+                SHA-256 #18492 · 99.96% UP
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Swiss Architectural Metric Strip -->
+    <section class="metrics-band" aria-label="Core technical specifications">
+      <div class="container">
+        <div class="metrics-grid">
+          <div class="metric-cell">
+            <div class="metric-num">₹0</div>
+            <div class="metric-label">Camera or NVR replacement cost — works over mixed STQC and legacy RTSP fleets</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-num">1 RTSP/TCP</div>
+            <div class="metric-label">Single upstream session per camera with internal MediaMTX WebRTC browser fan-out</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-num">SHA-256</div>
+            <div class="metric-label">Cryptographically hash-chained audit logs with hourly anchors for GMP and fraud audits</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-num">30-Day SLA</div>
+            <div class="metric-label">ClickHouse second-by-second camera uptime history so silent dropouts never go unnoticed</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Commercial Verticals (Editorial Photography Layout) -->
+    <section id="solutions" class="section" aria-labelledby="solutions-heading">
+      <div class="container">
+        <div class="section-header-split">
+          <div style="max-width:660px;">
+            <div class="eyebrow">Deployment Verticals</div>
+            <h2 id="solutions-heading" class="section-title">Start with Day-1 gate &amp; uptime control. Expand across every bay.</h2>
+            <p class="section-desc">One on-premises Edge Box runs modular vision packs across gates, shop floors, cleanrooms, loading docks, and kitchens—under one all-inclusive per-camera license.</p>
+          </div>
+          <a href="stqc-camera-compatibility.html" class="btn btn-secondary btn-sm">Check Camera Compatibility</a>
+        </div>
+
+        <!-- Primary 3 Verticals with Real Documentary Photography -->
+        <div class="grid-3" style="margin-bottom:22px;">
+          <article class="vertical-card">
+            <div class="vertical-media">
+              <img src="assets/hero-industrial-gate.jpg" alt="Industrial weighbridge and gate truck ANPR camera view" loading="lazy">
+            </div>
+            <div class="vertical-body">
+              <div class="card-index">
+                <span>01 / GATE &amp; WEIGHBRIDGE</span>
+                <span class="tag tag-live">Deployable Day-1</span>
+              </div>
+              <h3 class="card-title">Weighbridge, Gate &amp; Yard ANPR</h3>
+              <p class="card-desc">Built for cement, steel, chemical, agro, and quarry gates fighting weight collusion and unlogged trucks. Custom-trained Indian commercial plate OCR + HITL review for muddy plates.</p>
+              <a href="solutions/weighbridge-gate-anpr.html" class="vertical-link">Explore Gate &amp; Weighbridge ANPR →</a>
+            </div>
+          </article>
+
+          <article class="vertical-card">
+            <div class="vertical-media">
+              <img src="assets/factory-floor-ehs.jpg" alt="Modern Indian manufacturing floor with engineers in PPE and forklift in aisle" loading="lazy">
+            </div>
+            <div class="vertical-body">
+              <div class="card-index">
+                <span>02 / FACTORY EHS</span>
+                <span class="tag tag-amber">DISH / OSH Ready</span>
+              </div>
+              <h3 class="card-title">Factory EHS &amp; Shop-Floor Safety</h3>
+              <p class="card-desc">24×7 hard-hat and vest compliance, forklift-pedestrian proximity, machine red-zone tripwires, and early high-bay smoke alerts—with local hooter relays and WhatsApp snapshots.</p>
+              <a href="solutions/factory-ehs-safety.html" class="vertical-link">Explore Factory EHS Safety →</a>
+            </div>
+          </article>
+
+          <article class="vertical-card">
+            <div class="vertical-media">
+              <img src="assets/pharma-cleanroom-gmp.jpg" alt="ISO-7 pharmaceutical cleanroom technicians in full sterile gowning" loading="lazy">
+            </div>
+            <div class="vertical-body">
+              <div class="card-index">
+                <span>03 / PHARMA GMP</span>
+                <span class="tag tag-blue">Schedule M / Part 11</span>
+              </div>
+              <h3 class="card-title">Pharma GMP &amp; Cleanroom QA</h3>
+              <p class="card-desc">Air-gapped OT-VLAN deployment for Indian pharma &amp; food plants. Immutable SHA-256 audit chains, 30-day batch coverage proof, cleanroom gowning checks, and QA HITL sign-off.</p>
+              <a href="solutions/pharma-gmp-compliance.html" class="vertical-link">Explore Pharma GMP Compliance →</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Secondary 3 Compact Editorial Cards -->
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-index">
+              <span>04 / LOGISTICS &amp; COLD CHAIN</span>
+              <span class="tag">Zero WMS Needed</span>
+            </div>
+            <h3 class="card-title">Warehousing, 3PL &amp; Cold Storage</h3>
+            <p class="card-desc">Automated idle-truck dock delay timers, cold-room door-open dwell alerts, gate ANPR, and loading-bay crew counting across 20–100+ camera hubs.</p>
+            <a href="solutions/warehouse-cold-storage.html" class="vertical-link">Explore Warehouse Analytics →</a>
+          </article>
+
+          <article class="card">
+            <div class="card-index">
+              <span>05 / FOOD OPERATIONS</span>
+              <span class="tag">FSSAI &amp; Queues</span>
+            </div>
+            <h3 class="card-title">Central Kitchens &amp; QSR Chains</h3>
+            <p class="card-desc">Hairnet/glove hygiene SOP alerts, Swiggy/Zomato pickup congestion counting, walk-in chiller door monitoring, and verified daily multi-kitchen QA scorecards.</p>
+            <a href="solutions/qsr-central-kitchens.html" class="vertical-link">Explore Central Kitchens &amp; QSR →</a>
+          </article>
+
+          <article class="card" style="background:var(--bg-obsidian);color:#fff;border-color:#1f2937;">
+            <div class="card-index" style="color:#98a2b3;">
+              <span>06 / CHANNEL PARTNERS</span>
+              <span class="tag" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);">25–30% Rev-Share</span>
+            </div>
+            <h3 class="card-title" style="color:#fff;">CCTV System Integrators</h3>
+            <p class="card-desc" style="color:#98a2b3;">Bundle SentinelVision onto your STQC CP Plus, Prama, Sparsh &amp; Matrix installations. Earn lifetime recurring AMC margin while proving camera uptime SLAs automatically.</p>
+            <a href="partners.html" class="vertical-link" style="color:#fff;border-top-color:rgba(255,255,255,0.14);">Join Partner Program →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Product Workbench (Real UI & Photography — Dark Obsidian Band) -->
+    <section id="console" class="section dark-band" aria-labelledby="console-heading">
+      <div class="container">
+        <div class="section-header-split">
+          <div style="max-width:680px;">
+            <div class="eyebrow">Inside the Operator Console</div>
+            <h2 id="console-heading" class="section-title">Designed to eliminate false alerts and silent blind spots.</h2>
+            <p class="section-desc">Every operational workflow below is modeled directly on SentinelVision's real console—built for plant heads, QA auditors, and security leads who need provable evidence, not noisy dashboards.</p>
+          </div>
+          <a href="portal.html" class="btn btn-secondary btn-sm">Launch Full 5-Camera Sandbox</a>
+        </div>
+
+        <div class="workbench-tabs" role="tablist" aria-label="Console feature views">
+          <button type="button" class="wb-tab active" role="tab" aria-selected="true" data-wb-tab="anpr">01 · Gate ANPR &amp; HITL Review</button>
+          <button type="button" class="wb-tab" role="tab" aria-selected="false" data-wb-tab="ehs">02 · Factory EHS &amp; Forklifts</button>
+          <button type="button" class="wb-tab" role="tab" aria-selected="false" data-wb-tab="audit">03 · Pharma SHA-256 Audit Chain</button>
+          <button type="button" class="wb-tab" role="tab" aria-selected="false" data-wb-tab="uptime">04 · 30-Day Camera Uptime SLA</button>
+        </div>
+
+        <div class="workbench-shell">
+          <!-- Tab 1: Gate ANPR + Interactive HITL Character Verification -->
+          <div class="workbench-panel active" data-wb-panel="anpr">
+            <div class="wb-left">
+              <div class="frame-topbar">
+                <span class="frame-live-dot">GATE-01 · WEIGHBRIDGE ANPR</span>
+                <span>plate_det_v12 + parseq_gj_ar</span>
+              </div>
+              <div class="frame-visual" style="flex:1;">
+                <img src="assets/hero-industrial-gate.jpg" alt="Weighbridge truck ANPR detection viewport" loading="lazy">
+                <div class="frame-hud-overlay">
+                  <div class="hud-box" style="left:24%;top:38%;width:30%;height:37%;">
+                    <span class="hud-tag">VEHICLE · 98.7%</span>
+                  </div>
+                  <div class="hud-box amber" style="left:45.8%;top:66.2%;width:6.4%;height:5.8%;">
+                    <span class="hud-tag" style="top:auto;bottom:-22px;">HITL REVIEW · MIN CHAR 0.58</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="wb-right">
+              <div>
+                <span class="tag tag-live" style="margin-bottom:14px;">Human-in-the-Loop Verification</span>
+                <h3 class="card-title" style="font-size:22px;">Catch muddy or ambiguous characters in one click.</h3>
+                <p class="card-desc">When dust or headlight glare drops even one character's confidence (like <code class="mono">0</code> vs <code class="mono">O</code>), SentinelVision underlines that exact digit for supervisor verification—and automatically re-runs watchlist matching upon correction.</p>
+
+                <div style="background:#070b14;border:1px solid var(--border-obsidian);border-radius:8px;padding:16px;margin-top:16px;">
+                  <div class="mono" style="font-size:11px;color:#98a2b3;margin-bottom:10px;">PENDING READ #4182 · WEAKEST CHAR: POS 3 (0.58)</div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                    <div class="plate-readout">
+                      <span class="ind-band">IND</span>GJ<span id="hitlDoubtChar" class="char-doubt">0</span>1BT4829
+                    </div>
+                    <div style="display:flex;gap:8px;">
+                      <button id="hitlConfirmBtn" type="button" class="btn btn-primary btn-sm">Confirm "0"</button>
+                      <button id="hitlCorrectBtn" type="button" class="btn btn-outline btn-sm">Correct to "O"</button>
+                    </div>
+                  </div>
+                  <div id="hitlDemoStatus" class="mono" style="font-size:11.5px;color:#98a2b3;margin-top:12px;">
+                    Click either action above to simulate SentinelVision's audited HITL verdict.
+                  </div>
+                </div>
+              </div>
+              <div class="mono" style="font-size:11.5px;color:#667085;">
+                Trained on Indian white, yellow commercial, black/yellow, EV green &amp; two-row plates.
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Factory EHS -->
+          <div class="workbench-panel" data-wb-panel="ehs">
+            <div class="wb-left">
+              <div class="frame-topbar">
+                <span class="frame-live-dot">SHOP-04 · ASSEMBLY &amp; FORKLIFT AISLE</span>
+                <span>ZONE POLICY: HELMET + VEST + AISLE</span>
+              </div>
+              <div class="frame-visual" style="flex:1;">
+                <img src="assets/factory-floor-ehs.jpg" alt="Factory floor PPE compliance and forklift proximity detection" loading="lazy">
+                <div class="frame-hud-overlay">
+                  <div class="hud-box" style="left:28%;top:47%;width:15%;height:40%;">
+                    <span class="hud-tag">PPE COMPLIANT · 2/2</span>
+                  </div>
+                  <div class="hud-box amber" style="left:65%;top:40%;width:13.5%;height:27%;">
+                    <span class="hud-tag">FORKLIFT FL-03 · 1.9M BUFFER</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="wb-right">
+              <div>
+                <span class="tag" style="margin-bottom:14px;">Per-Zone Policy Controls</span>
+                <h3 class="card-title" style="font-size:22px;">Alert on real hazards, never score individual workers.</h3>
+                <p class="card-desc">Enable or disable PPE, forklift proximity, danger-zone polygons, and smoke rules independently per bay or shift. Sustained-breach timers eliminate one-frame false alarms while local MQTT/GPIO relays trigger shop-floor beacons in under 200 ms.</p>
+                <ul class="feature-list" style="margin-top:14px;">
+                  <li>Hard hats, high-visibility vests, gloves &amp; goggles per zone</li>
+                  <li>Forklift-to-pedestrian walkway separation &amp; red-zone tripwires</li>
+                  <li>Instant WhatsApp evidence snapshots with 1-click disposition SLA</li>
+                </ul>
+              </div>
+              <a href="solutions/factory-ehs-safety.html" class="btn btn-secondary btn-sm" style="align-self:flex-start;">Explore Factory EHS Specs</a>
+            </div>
+          </div>
+
+          <!-- Tab 3: Pharma GMP SHA-256 Chain -->
+          <div class="workbench-panel" data-wb-panel="audit">
+            <div class="wb-left">
+              <div class="frame-topbar">
+                <span class="frame-live-dot">GMP-07 · ISO-7 CLEANROOM AIRLOCK</span>
+                <span>ALCOA+ / 21 CFR PART 11 READY</span>
+              </div>
+              <div class="frame-visual" style="flex:1;">
+                <img src="assets/pharma-cleanroom-gmp.jpg" alt="Pharmaceutical cleanroom gowning monitoring view" loading="lazy">
+                <div class="frame-hud-overlay">
+                  <div class="hud-box" style="left:66.8%;top:44%;width:12%;height:31%;">
+                    <span class="hud-tag">GOWNING OK · 2/2</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="wb-right">
+              <div>
+                <span class="tag tag-live" style="margin-bottom:14px;">Cryptographic Audit Trail</span>
+                <h3 class="card-title" style="font-size:22px;">Tamper-evident records your QA auditors can verify.</h3>
+                <p class="card-desc">Every alert, QA sign-off, policy edit, and camera credential fetch is hashed sequentially with SHA-256 and sealed with hourly anchors—preventing silent deletion.</p>
+
+                <div class="hash-chain-box">
+                  <div class="hash-row">
+                    <div style="color:#98a2b3;">SEQ #18491 · 14:12:08 IST · GOWNING_CHECK</div>
+                    <div style="color:#e4e7ec;">prev: 0x3b81…d92a → hash: <span style="color:#75e0a7;">0x8e21…4f0c</span></div>
+                  </div>
+                  <div class="hash-row">
+                    <div style="color:#98a2b3;">SEQ #18492 · 14:14:22 IST · QA_HITL_SIGNOFF (qa.lead)</div>
+                    <div style="color:#e4e7ec;">prev: 0x8e21…4f0c → hash: <span style="color:#75e0a7;">0x9f4c…e81b</span></div>
+                  </div>
+                </div>
+
+                <div style="margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                  <button id="verifyChainDemoBtn" type="button" class="btn btn-primary btn-sm">Run Chain Verification</button>
+                  <span id="verifyChainDemoOut" class="mono" style="font-size:11.5px;color:#98a2b3;">Click to verify sequential integrity</span>
+                </div>
+              </div>
+              <a href="solutions/pharma-gmp-compliance.html" class="btn btn-secondary btn-sm" style="align-self:flex-start;">Read Pharma Compliance Brief</a>
+            </div>
+          </div>
+
+          <!-- Tab 4: 30-Day ClickHouse Camera Uptime SLA -->
+          <div class="workbench-panel" data-wb-panel="uptime">
+            <div class="wb-left">
+              <div class="frame-topbar">
+                <span class="frame-live-dot">CLICKHOUSE TELEMETRY · 30-DAY ESTATE HEALTH</span>
+                <span>HOVER ANY DAY BAR</span>
+              </div>
+              <div id="clickhouseUptimeBars" class="uptime-panel-list"></div>
+              <div id="uptimeHoverReadout" class="mono" style="padding:12px 24px;border-top:1px solid var(--border-obsidian);font-size:11.5px;color:#98a2b3;background:#0a0e17;">
+                Hover any daily segment to inspect ClickHouse stream accruals, reconnects, and downtime causes.
+              </div>
+            </div>
+            <div class="wb-right">
+              <div>
+                <span class="tag tag-live" style="margin-bottom:14px;">ClickHouse 30-Day History</span>
+                <h3 class="card-title" style="font-size:22px;">Never discover a dead camera after an incident.</h3>
+                <p class="card-desc">Ordinary NVRs silently stop recording when a PoE switch reboots or a camera credential expires. SentinelVision streams per-camera telemetry into ClickHouse for 30 days, ranking your worst-behaving cameras automatically.</p>
+                <ul class="feature-list" style="margin-top:14px;">
+                  <li>Separates brief inter-frame gaps from real disconnects</li>
+                  <li>Distinguishes 401 auth errors, dead switches, and bitstream faults</li>
+                  <li>Exports verifiable uptime proof for Pharma QA &amp; CCTV AMC SLAs</li>
+                </ul>
+              </div>
+              <a href="partners.html" class="btn btn-secondary btn-sm" style="align-self:flex-start;">See How CCTV Integrators Use This</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Hardware & Edge Architecture Section -->
+    <section id="hardware" class="section section-white" aria-labelledby="hardware-heading">
+      <div class="container">
+        <div class="hardware-grid">
+          <div class="hardware-photo-frame">
+            <img src="assets/edge-box-hardware.jpg" alt="SentinelBox 16 Pro anodized black industrial on-premises GPU Edge Appliance with dual LAN ports" width="1376" height="768" loading="lazy">
+          </div>
+
+          <div>
+            <div class="eyebrow">Turnkey On-Premises Appliance</div>
+            <h2 id="hardware-heading" class="section-title">Plug into your switch. Keep 100% of video inside your gates.</h2>
+            <p class="section-desc">
+              SentinelBox ships pre-flashed with Ubuntu LTS, zero-copy NVIDIA NVDEC decoding, Triton TensorRT engines, MediaMTX WebRTC relay, and encrypted per-camera credentials. No cloud bandwidth bills, no vendor camera lock-in.
+            </p>
+
+            <div class="spec-grid" style="background:var(--border-subtle);border-color:var(--border-subtle);">
+              <div class="spec-cell" style="background:var(--bg-page);">
+                <div class="spec-key" style="color:var(--ink-500);">Inference Engine</div>
+                <div class="spec-val" style="color:var(--ink-950);">Zero-Copy NVDEC + Triton TRT</div>
+              </div>
+              <div class="spec-cell" style="background:var(--bg-page);">
+                <div class="spec-key" style="color:var(--ink-500);">Stream Discipline</div>
+                <div class="spec-val" style="color:var(--ink-950);">1 RTSP/TCP Session / Camera</div>
+              </div>
+              <div class="spec-cell" style="background:var(--bg-page);">
+                <div class="spec-key" style="color:var(--ink-500);">Credential Security</div>
+                <div class="spec-val" style="color:var(--ink-950);">AES-GCM Encrypted (Two-Key)</div>
+              </div>
+              <div class="spec-cell" style="background:var(--bg-page);">
+                <div class="spec-key" style="color:var(--ink-500);">Outbound Video</div>
+                <div class="spec-val" style="color:var(--ink-950);">0 Bytes Raw Video to Cloud</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Step Architectural Data Flow -->
+        <div class="arch-flow" style="margin-top:44px;">
+          <div class="arch-step" style="background:var(--bg-page);border-color:var(--border-subtle);">
+            <div class="arch-step-num" style="color:var(--signal-blue);">01 / INGEST</div>
+            <strong style="color:var(--ink-950);">Existing STQC / IP Cameras</strong>
+            <span style="color:var(--ink-600);">CP Plus, Prama, Sparsh, Matrix, Hikvision or NVR channels pulled once over TCP.</span>
+          </div>
+          <div class="arch-step" style="background:var(--bg-page);border-color:var(--border-subtle);">
+            <div class="arch-step-num" style="color:var(--signal-blue);">02 / LOCAL GPU</div>
+            <strong style="color:var(--ink-950);">SentinelBox Edge Inference</strong>
+            <span style="color:var(--ink-600);">Frames decode and infer in GPU VRAM via CUDA IPC without ever leaving your LAN.</span>
+          </div>
+          <div class="arch-step" style="background:var(--bg-page);border-color:var(--border-subtle);">
+            <div class="arch-step-num" style="color:var(--signal-blue);">03 / VERIFY &amp; LOG</div>
+            <strong style="color:var(--ink-950);">HITL + SHA-256 + ClickHouse</strong>
+            <span style="color:var(--ink-600);">Exceptions queue for 1-click verification while events lock into tamper-evident audit chains.</span>
+          </div>
+          <div class="arch-step" style="background:var(--bg-page);border-color:var(--border-subtle);">
+            <div class="arch-step-num" style="color:var(--signal-blue);">04 / ACT</div>
+            <strong style="color:var(--ink-950);">WhatsApp, Relays &amp; WebRTC</strong>
+            <span style="color:var(--ink-600);">Trigger shop-floor hooters, boom barriers, ERP webhooks, or instant WhatsApp alerts.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benchmark Table -->
+    <section class="section" aria-labelledby="compare-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Architecture Benchmark</div>
+          <h2 id="compare-heading" class="section-title">Enterprise engineering at 1/5th the TCO of foreign cloud EHS platforms.</h2>
+          <p class="section-desc">Built from first principles for Indian networks, mixed STQC hardware estates, and capex-plus-AMC procurement.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th class="highlight">SentinelVision (On-Prem Edge)</th>
+                <th>Global EHS SaaS (US/EU)</th>
+                <th>Basic Cloud CCTV Apps</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Data Residency &amp; Privacy</strong></td>
+                <td class="highlight">100% On-Premises LAN / OT-VLAN (DPDP ready)</td>
+                <td>Cloud upload / hybrid egress</td>
+                <td>Continuous internet streaming</td>
+              </tr>
+              <tr>
+                <td><strong>Indian Commercial ANPR</strong></td>
+                <td class="highlight">Custom YOLO11 + PARSeq OCR (yellow/black/two-row)</td>
+                <td>Tuned for US/EU white plates</td>
+                <td>Generic OCR, high misreads</td>
+              </tr>
+              <tr>
+                <td><strong>Tamper-Evident Audit Log</strong></td>
+                <td class="highlight">SHA-256 hash-chained with hourly anchors</td>
+                <td>Mutable application DB logs</td>
+                <td>Not available</td>
+              </tr>
+              <tr>
+                <td><strong>Camera Uptime Proof</strong></td>
+                <td class="highlight">30-day ClickHouse second-level history</td>
+                <td>Basic online/offline ping</td>
+                <td>Silent camera dropouts</td>
+              </tr>
+              <tr>
+                <td><strong>NVR Session Protection</strong></td>
+                <td class="highlight">Strictly 1 RTSP/TCP session + MediaMTX relay</td>
+                <td>Multiple pulls / heavy gateway</td>
+                <td>Often exhausts NVR session caps</td>
+              </tr>
+              <tr>
+                <td><strong>Typical 16-Cam India Spend</strong></td>
+                <td class="highlight">₹95k Edge Box + ₹650/cam/mo (annual)</td>
+                <td>₹15L–₹35L+/year ($150–$250/cam/mo)</td>
+                <td>₹500–₹2,000/cam/mo + ISP costs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROI & Sizing Calculator + STQC Compatibility -->
+    <section id="calculator" class="section section-white" aria-labelledby="calc-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Hardware Sizing &amp; Payback</div>
+          <h2 id="calc-heading" class="section-title">Estimate your Edge Box tier and annual operational return.</h2>
+        </div>
+
+        <div class="calc-grid">
+          <div class="card">
+            <div class="form-group">
+              <label class="form-label" for="verticalSelect">Primary Facility Type</label>
+              <select id="verticalSelect" class="form-select">
+                <option value="weighbridge">Industrial Gate, Weighbridge &amp; Logistics Yard</option>
+                <option value="pharma">Pharma GMP / Regulated Food Plant</option>
+                <option value="factory">Manufacturing Factory Floor (EHS Safety)</option>
+                <option value="warehouse">Warehouse, 3PL &amp; Cold Storage</option>
+                <option value="kitchen">Central Kitchen / Multi-Unit QSR</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cameraSlider">
+                <span>Active AI Cameras</span>
+                <span id="cameraVal" class="mono" style="color:var(--ink-950);font-weight:600;">16 cameras</span>
+              </label>
+              <input id="cameraSlider" class="form-range" type="range" min="4" max="64" step="2" value="16">
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="shiftSelect">Operating Shifts per Day</label>
+              <select id="shiftSelect" class="form-select">
+                <option value="1">1 Shift (8–10 Hours / Day)</option>
+                <option value="2" selected>2 Shifts (16 Hours / Day)</option>
+                <option value="3">3 Shifts (24×7 Continuous Plant)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="roi-output">
+            <div>
+              <div class="mono" style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#98a2b3;margin-bottom:8px;">Estimated Net Annual Value</div>
+              <div id="annualSavings" class="roi-big">₹6,81,600</div>
+              <div id="paybackPeriod" class="mono" style="font-size:13px;color:#75e0a7;margin-top:8px;">3.3 months estimated payback</div>
+            </div>
+            <div style="border-top:1px solid var(--border-obsidian);padding-top:16px;">
+              <div class="mono" style="font-size:11px;text-transform:uppercase;color:#98a2b3;">Recommended Appliance</div>
+              <div id="recommendedTier" style="font-size:14.5px;font-weight:600;color:#fff;margin-top:4px;">SentinelBox 16 Pro · ₹95,000 box + ₹650/cam/mo</div>
+              <p id="roiBreakdown" style="font-size:13px;color:#98a2b3;margin-top:8px;line-height:1.55;"></p>
+            </div>
+            <a href="#clip-audit" class="btn btn-primary" style="background:#fff;color:#0a0e17;">Validate on 2 Mins of Your Footage</a>
+          </div>
+        </div>
+
+        <!-- STQC Brand Compatibility Bar -->
+        <div id="compatibility" style="margin-top:68px;padding-top:52px;border-top:1px solid var(--border-subtle);">
+          <div class="section-header-split" style="margin-bottom:20px;">
+            <div>
+              <div class="eyebrow">India STQC / BIS-ER Mandate Ready</div>
+              <h3 class="section-title" style="font-size:26px;margin-bottom:6px;">Unify STQC-certified &amp; legacy cameras on one box.</h3>
+            </div>
+            <a href="stqc-camera-compatibility.html" class="btn btn-outline btn-sm">Full STQC Technical Guide</a>
+          </div>
+          <input id="brandSearch" type="search" class="form-input" style="max-width:420px;" placeholder="Filter camera brand (CP Plus, Prama, Sparsh, Matrix, Hikvision...)" aria-label="Search compatible CCTV brands">
+          <div id="brandsContainer" class="brands-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparent Pricing -->
+    <section id="pricing" class="section" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Simple Procurement</div>
+          <h2 id="pricing-heading" class="section-title">One-time Edge Box. One all-inclusive per-camera annual fee.</h2>
+          <p class="section-desc">No per-incident surcharges. Every tier includes SHA-256 audit logs, 30-day ClickHouse uptime diagnostics, HITL verification, and WebRTC live wall. GST 18% extra.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="pricing-card">
+            <span class="tag" style="align-self:flex-start;">Up to 8 Cameras</span>
+            <h3 class="card-title" style="margin-top:14px;">SentinelBox 08</h3>
+            <div class="price-figure">₹65,000</div>
+            <div class="price-sub">One-time Edge Box + ₹750 / cam / month (billed annually)</div>
+            <ul class="feature-list">
+              <li>Industrial RTX Edge Appliance (Ubuntu LTS)</li>
+              <li>Gate/Weighbridge ANPR + Vehicle &amp; Crowd Counts</li>
+              <li>30-Day Camera Uptime SLA &amp; SHA-256 Audit Logs</li>
+              <li>WhatsApp Alerts + Remote/On-Site Commissioning</li>
+            </ul>
+            <a href="#clip-audit" class="btn btn-secondary" style="margin-top:auto;">Start Free Clip Audit</a>
+          </div>
+
+          <div class="pricing-card featured">
+            <span class="tag tag-live" style="align-self:flex-start;">Recommended · Up to 16 Cameras</span>
+            <h3 class="card-title" style="margin-top:14px;">SentinelBox 16 Pro</h3>
+            <div class="price-figure">₹95,000</div>
+            <div class="price-sub">One-time Edge Box + ₹650 / cam / month (billed annually)</div>
+            <ul class="feature-list">
+              <li>High-Density RTX Pro Box (Zero-Copy NVDEC)</li>
+              <li>All-Inclusive AI: ANPR + EHS PPE + Dock/Zone Rules</li>
+              <li>Weighbridge, Boom-Barrier &amp; Hooter Relay Webhooks</li>
+              <li>HITL QA Review Board + Priority Engineering Support</li>
+            </ul>
+            <a href="#clip-audit" class="btn btn-primary" style="margin-top:auto;">Book 7-Day Site Pilot</a>
+          </div>
+
+          <div class="pricing-card">
+            <span class="tag tag-blue" style="align-self:flex-start;">32–250+ Cameras</span>
+            <h3 class="card-title" style="margin-top:14px;">SentinelServer 32+</h3>
+            <div class="price-figure">₹1,65,000+</div>
+            <div class="price-sub">2U Rackmount Server + ₹500–₹550 / cam / month (AMC)</div>
+            <ul class="feature-list">
+              <li>Multi-Node Camera Placement &amp; Automatic Failover</li>
+              <li>Pharma GMP Schedule M / 21 CFR Part 11 Export Pack</li>
+              <li>Multi-Plant Federation &amp; Role/Department Scoping</li>
+              <li>Dedicated ERP / SAP / Weighbridge Integration</li>
+            </ul>
+            <a href="#clip-audit" class="btn btn-secondary" style="margin-top:auto;">Request Plant Quote</a>
+          </div>
+        </div>
+
+        <div class="founding-banner">
+          <div style="max-width:720px;">
+            <div class="eyebrow" style="margin-bottom:6px;">Founding Design Partner Program · 3 Slots</div>
+            <h3 style="font-family:var(--font-display);font-size:20px;margin-bottom:6px;">50% off Year-1 software licensing for our first 3 industrial sites.</h3>
+            <p style="font-size:14px;color:var(--ink-600);">Includes a 14-day loaner Edge Box and direct founder engineering support in exchange for camera calibration access and an anonymized ROI case study.</p>
+          </div>
+          <a href="#clip-audit" class="btn btn-primary">Apply as Founding Site</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free 2-Minute Clip Audit Section -->
+    <section id="clip-audit" class="section section-white" aria-labelledby="audit-heading">
+      <div class="container">
+        <div class="calc-grid">
+          <div>
+            <div class="eyebrow">Zero-IT-Friction Evaluation</div>
+            <h2 id="audit-heading" class="section-title">Verify accuracy on 2 minutes of your own CCTV footage before touching your network.</h2>
+            <p class="section-desc" style="margin-bottom:24px;">
+              No firewall changes, no NVR passwords, and no sales fluff. Share a short MP4 recording from one gate, weighbridge, factory floor, or cleanroom camera.
+            </p>
+            <ul class="feature-list">
+              <li><span><strong>Step 1 (2 minutes):</strong> Submit your facility details or WhatsApp a short clip directly to our founding engineers.</span></li>
+              <li><span><strong>Step 2 (Within 24 hours):</strong> We run your clip through SentinelVision's real GPU Triton TensorRT models.</span></li>
+              <li><span><strong>Step 3 (Zero obligation):</strong> Receive an annotated output video, plate/hazard accuracy report, and hardware sizing quote.</span></li>
+            </ul>
+            <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+              <a href="#" data-wa="Hi SentinelVision, I want to send a 2-minute CCTV clip from our facility for a free accuracy report." class="btn btn-whatsapp">WhatsApp Clip Directly</a>
+              <a href="#" data-email data-email-subject="Free 2-Min CCTV Clip Audit Request" class="btn btn-secondary">Email Founding Engineers</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:18px;">Request Free Clip Audit or 7-Day Site Pilot</h3>
+            <form data-lead-form="Homepage Clip Audit">
+              <div class="grid-2" style="gap:14px;">
+                <div class="form-group">
+                  <label class="form-label" for="leadName">Your Name *</label>
+                  <input id="leadName" name="name" type="text" class="form-input" autocomplete="name" required placeholder="e.g. Rajesh Patel">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="leadPhone">WhatsApp / Phone *</label>
+                  <input id="leadPhone" name="phone" type="tel" class="form-input" autocomplete="tel" required placeholder="+91 98XXX XXXXX">
+                </div>
+              </div>
+              <div class="grid-2" style="gap:14px;">
+                <div class="form-group">
+                  <label class="form-label" for="leadCompany">Company / Plant Name *</label>
+                  <input id="leadCompany" name="company" type="text" class="form-input" autocomplete="organization" required placeholder="e.g. Gujarat Agro Chem Pvt Ltd">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="leadCity">City / GIDC Estate *</label>
+                  <input id="leadCity" name="city" type="text" class="form-input" autocomplete="address-level2" required placeholder="e.g. Ankleshwar / Sanand / Pune">
+                </div>
+              </div>
+              <div class="grid-2" style="gap:14px;">
+                <div class="form-group">
+                  <label class="form-label" for="leadVertical">Primary Use Case</label>
+                  <select id="leadVertical" name="vertical" class="form-select">
+                    <option value="Gate & Weighbridge ANPR">Gate &amp; Weighbridge ANPR</option>
+                    <option value="Factory EHS (PPE / Danger Zone / Smoke)">Factory EHS (PPE / Danger Zone / Smoke)</option>
+                    <option value="Pharma GMP & Schedule M Audit">Pharma GMP &amp; Schedule M Audit</option>
+                    <option value="Warehouse / Cold Storage Dock Delays">Warehouse / Cold Storage Dock Delays</option>
+                    <option value="Central Kitchen / QSR Hygiene & Queue">Central Kitchen / QSR Hygiene &amp; Queue</option>
+                    <option value="CCTV Integrator Partnership">CCTV System Integrator Partnership</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="leadCams">Approx. Camera Count</label>
+                  <select id="leadCams" name="cameras" class="form-select">
+                    <option value="4-8 cameras">4–8 cameras</option>
+                    <option value="9-16 cameras" selected>9–16 cameras</option>
+                    <option value="17-32 cameras">17–32 cameras</option>
+                    <option value="33-100+ cameras">33–100+ cameras</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="leadNotes">Camera Brand &amp; Objective (Optional)</label>
+                <textarea id="leadNotes" name="notes" rows="2" class="form-textarea" placeholder="e.g. 24 CP Plus cameras, want gate truck ANPR + camera uptime alerts"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Request Free 2-Min Clip Audit</button>
+              <div class="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Engineering &amp; Compliance FAQ</div>
+          <h2 id="faq-heading" class="section-title">Straight answers before you plug anything into your LAN.</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item active">
+            <button class="faq-question" aria-expanded="true">
+              <span>Do we have to replace our existing CP Plus, Prama, Hikvision, or Dahua cameras?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              No. SentinelVision connects over standard RTSP/TCP and ONVIF across legacy Hikvision/Dahua fleets and newly procured STQC-certified CP Plus, Prama, Sparsh, and Matrix cameras. We open strictly one upstream RTSP session per camera and fan out browser live previews internally via MediaMTX WebRTC so budget NVRs never exhaust session limits.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Does any raw CCTV video leave our factory or cleanroom network?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Never. Video decoding and NVIDIA TensorRT inference run 100% locally on your on-premises Edge Box inside your plant LAN or OT VLAN. Only lightweight alert metadata or snapshots leave if you explicitly configure WhatsApp or email alerts—ready for India's DPDP Act and enterprise IT policies.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How accurate is Indian ANPR on dirty commercial yellow plates and night glare?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Unlike Western LPR models that fail on yellow commercial trucks and two-row plates, SentinelVision runs a custom 3-class YOLO11 detector and Indian-plate PARSeq OCR trained across white, yellow commercial, black/yellow, EV green, and two-row formats. Multi-frame tracking votes across each pass, and any uncertain character automatically routes to the 1-click HITL review queue.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How do SHA-256 audit logs and 30-day camera uptime logs help Pharma &amp; Industrial audits?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Every alert, operator disposition, role edit, and camera credential read is SHA-256 hash-chained with hourly cryptographic anchors—making silent deletion or backdating immediately detectable during CDSCO Schedule M, USFDA 21 CFR Part 11, or internal weighbridge fraud reviews. ClickHouse simultaneously retains 30 days of second-by-second camera uptime history.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Is facial recognition turned on? What about worker privacy?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Facial recognition is off by default across all industrial, warehouse, pharma, and kitchen deployments. SentinelVision monitors operational events—plates, vehicles, PPE compliance, zones, queues, and camera health—never individual worker profiling.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo" style="margin-bottom:14px;">
+            <span class="logo-mark" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a0e17" stroke-width="2.2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>
+            <span>SentinelVision</span>
+          </a>
+          <p style="font-size:13.5px;color:#98a2b3;max-width:340px;margin-bottom:14px;">
+            On-premises GPU AI video analytics for Indian factories, weighbridges, pharmaceutical GMP plants, warehouses, and central kitchens.
+          </p>
+          <div class="mono" style="font-size:11.5px;color:#667085;">
+            Gujarat GIDC (Ahmedabad, Sanand, Changodar, Ankleshwar, Vapi, Vadodara, Surat, Rajkot) · Maharashtra · Telangana · Pan-India
+          </div>
+        </div>
+
+        <div>
+          <h4>Solutions</h4>
+          <ul class="footer-links">
+            <li><a href="solutions/weighbridge-gate-anpr.html">Gate &amp; Weighbridge ANPR</a></li>
+            <li><a href="solutions/factory-ehs-safety.html">Factory EHS Safety</a></li>
+            <li><a href="solutions/pharma-gmp-compliance.html">Pharma GMP Compliance</a></li>
+            <li><a href="solutions/warehouse-cold-storage.html">Warehouses &amp; Cold Storage</a></li>
+            <li><a href="solutions/qsr-central-kitchens.html">Central Kitchens &amp; QSR</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Platform &amp; Channel</h4>
+          <ul class="footer-links">
+            <li><a href="stqc-camera-compatibility.html">STQC &amp; Camera Compatibility</a></li>
+            <li><a href="partners.html">CCTV Integrator Program</a></li>
+            <li><a href="portal.html">Interactive Sandbox</a></li>
+            <li><a href="brochure.html">1-Page Executive Brochure (PDF)</a></li>
+            <li><a href="#calculator">ROI &amp; Sizing Calculator</a></li>
+            <li><a href="#pricing">Pricing &amp; Founding Offer</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Direct Engineering Contact</h4>
+          <ul class="footer-links">
+            <li><a href="#" data-wa="Hi SentinelVision, I want to discuss an on-prem AI pilot for my site.">WhatsApp: <span data-phone-text>+91 88666 40678</span></a></li>
+            <li><a href="#" data-email data-email-text>mehtakeval14@gmail.com</a></li>
+            <li><a href="#clip-audit">Free 2-Min Clip Audit</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 SentinelVision. Engineered in India for On-Premises Industrial Intelligence.</span>
+        <span class="mono">Zero Cloud Video · STQC Ready · SHA-256 Audit-Grade</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

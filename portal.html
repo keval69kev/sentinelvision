@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SentinelVision — Interactive 5-Camera Operator Sandbox</title>
+  <meta name="description" content="Explore SentinelVision's interactive operator sandbox: test Weighbridge ANPR, Factory EHS, Pharma GMP SHA-256 audit chains, 1-click HITL verification, and 30-day ClickHouse camera uptime.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://keval69kev.github.io/sentinelvision/portal.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="portal-body dark-band" style="border:none;">
+
+  <div class="portal-layout">
+    <!-- Sidebar -->
+    <aside class="portal-sidebar">
+      <a href="index.html" class="logo" style="margin-bottom:26px;">
+        <span class="logo-mark">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0a0e17" stroke-width="2.3"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </span>
+        <span>SentinelVision</span>
+      </a>
+
+      <div class="mono" style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.1em;color:#667085;margin-bottom:10px;">Operator Sandbox</div>
+
+      <nav style="display:flex;flex-direction:column;gap:8px;flex-grow:1;">
+        <a href="portal.html" class="btn btn-secondary btn-sm" style="justify-content:flex-start;border-color:rgba(255,255,255,0.28);">
+          <span>Live Grid &amp; HITL Queue</span>
+        </a>
+        <button id="btnAddCamSide" type="button" class="btn btn-outline btn-sm" style="justify-content:flex-start;">
+          <span>+ Connect Camera (Max 5)</span>
+        </button>
+        <button id="btnVerifyChain" type="button" class="btn btn-outline btn-sm" style="justify-content:flex-start;">
+          <span>Verify SHA-256 Chain</span>
+        </button>
+        <button id="btnExportCsv" type="button" class="btn btn-outline btn-sm" style="justify-content:flex-start;">
+          <span>Export Audit CSV</span>
+        </button>
+        <a href="index.html" class="btn btn-outline btn-sm" style="justify-content:flex-start;margin-top:8px;">
+          <span>← Back to Website</span>
+        </a>
+      </nav>
+
+      <div class="portal-card" style="margin-top:20px;">
+        <div class="mono" style="font-size:10.5px;color:#fdb022;text-transform:uppercase;margin-bottom:6px;">Real Footage Test</div>
+        <div style="font-size:13.5px;font-weight:700;color:#fff;">Evaluate on Your CCTV Clip</div>
+        <p style="font-size:12px;color:#98a2b3;margin:6px 0 12px;line-height:1.5;">
+          Send a 2-minute MP4 from your plant gate or floor for a real GPU accuracy report in 24 hours.
+        </p>
+        <a href="index.html#clip-audit" class="btn btn-primary btn-sm" style="width:100%;">Request Clip Audit</a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="portal-main">
+      <header class="portal-topbar">
+        <div>
+          <div class="mono" style="font-size:10.5px;color:#667085;text-transform:uppercase;">Active Site</div>
+          <div style="font-size:15.5px;font-weight:700;color:#fff;">Gujarat Industrial Plant — Operator Sandbox</div>
+        </div>
+
+        <div class="mono" style="font-size:11.5px;color:#75e0a7;background:rgba(7,148,85,0.16);border:1px solid rgba(23,178,106,0.38);padding:5px 12px;border-radius:4px;">
+          ON-PREM SIMULATOR · 1 RTSP/TCP · ZERO CLOUD UPLOAD
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button id="btnAddCamTop" type="button" class="btn btn-primary btn-sm">+ Connect Camera</button>
+          <a href="#" data-wa="Hi SentinelVision, I tried the operator sandbox and want a real Edge Box pilot on our cameras." class="btn btn-whatsapp btn-sm">Book Live Edge Pilot</a>
+        </div>
+      </header>
+
+      <div class="portal-content">
+        <div id="chainStatusBanner" class="form-status success" role="status" aria-live="polite" style="margin-top:0;"></div>
+
+        <!-- KPI Strip -->
+        <div class="grid-4">
+          <div class="portal-card">
+            <div class="mono" style="font-size:11px;color:#98a2b3;text-transform:uppercase;">Connected Streams</div>
+            <div id="metricActiveCams" class="mono" style="font-size:24px;font-weight:600;margin-top:4px;color:#fff;">3 / 5</div>
+            <div style="font-size:11.5px;color:#75e0a7;margin-top:4px;">1 RTSP/TCP session each</div>
+          </div>
+
+          <div class="portal-card">
+            <div class="mono" style="font-size:11px;color:#98a2b3;text-transform:uppercase;">30-Day Fleet Uptime</div>
+            <div id="metricUptime" class="mono" style="font-size:24px;font-weight:600;margin-top:4px;color:#fff;">99.93%</div>
+            <div style="font-size:11.5px;color:#98a2b3;margin-top:4px;">ClickHouse telemetry verified</div>
+          </div>
+
+          <div class="portal-card">
+            <div class="mono" style="font-size:11px;color:#98a2b3;text-transform:uppercase;">HITL Pending Review</div>
+            <div id="metricPendingHitl" class="mono" style="font-size:24px;font-weight:600;margin-top:4px;color:#fdb022;">2</div>
+            <div style="font-size:11.5px;color:#98a2b3;margin-top:4px;">1-click operator verification</div>
+          </div>
+
+          <div class="portal-card">
+            <div class="mono" style="font-size:11px;color:#98a2b3;text-transform:uppercase;">SHA-256 Audit Chain</div>
+            <div id="metricAuditRows" class="mono" style="font-size:20px;font-weight:600;margin-top:6px;color:#75e0a7;">INTACT (3)</div>
+            <div style="font-size:11.5px;color:#98a2b3;margin-top:4px;">Zero sequence gaps</div>
+          </div>
+        </div>
+
+        <!-- Live Wall Grid -->
+        <section>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+            <div>
+              <h1 style="font-family:var(--font-display);font-size:18px;font-weight:700;color:#fff;">On-Prem Edge Camera Matrix (WebRTC Relay Preview)</h1>
+              <p style="font-size:13px;color:#98a2b3;">Inspect live bounding boxes, 30-day uptime telemetry, and connect up to 5 cameras across industrial verticals.</p>
+            </div>
+            <button id="btnAddCamGrid" type="button" class="btn btn-outline btn-sm">+ Add Camera (5 Max)</button>
+          </div>
+          <div class="cameras-grid" id="camerasGrid"></div>
+        </section>
+
+        <!-- HITL & Audit Table -->
+        <section>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+            <div>
+              <h2 style="font-family:var(--font-display);font-size:17px;font-weight:700;color:#fff;">HITL Alert Queue &amp; SHA-256 Audit Log</h2>
+              <p style="font-size:13px;color:#98a2b3;">Click <strong>Verify</strong> or <strong>Dismiss</strong> to test audited operator disposition.</p>
+            </div>
+            <button id="btnExportCsv2" type="button" class="btn btn-secondary btn-sm">Export Audit CSV</button>
+          </div>
+          <div class="portal-table-wrap">
+            <table class="portal-table">
+              <thead>
+                <tr>
+                  <th>Time (IST)</th>
+                  <th>Camera</th>
+                  <th>Event &amp; Confidence</th>
+                  <th>SHA-256 Chain Hash</th>
+                  <th>HITL Status</th>
+                </tr>
+              </thead>
+              <tbody id="incidentTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Camera Modal -->
+  <div id="addCamModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addCamHeading">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 id="addCamHeading" style="font-family:var(--font-display);font-size:18px;">Connect Camera to Sandbox</h3>
+        <button id="closeAddCamModal" type="button" class="btn btn-outline btn-sm">Close</button>
+      </div>
+      <form id="addCameraForm">
+        <div class="form-group">
+          <label class="form-label" for="camNameInput">Camera Name *</label>
+          <input id="camNameInput" type="text" class="form-input" required placeholder="e.g. Dispatch Gate #2 (CP Plus STQC)">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="camLocationInput">Zone / Plant Location *</label>
+          <input id="camLocationInput" type="text" class="form-input" required placeholder="e.g. Weighbridge Pad / ISO-7 Airlock / Cold Bay 3">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="camModuleSelect">Primary AI Module</label>
+          <select id="camModuleSelect" class="form-select">
+            <option value="anpr">Gate &amp; Weighbridge Indian ANPR (Day-1 Ready)</option>
+            <option value="ppe">Factory EHS — PPE &amp; Forklift Proximity</option>
+            <option value="pharma">Pharma GMP — Cleanroom Gowning &amp; Part 11</option>
+            <option value="dock">Warehouse / Cold Storage — Dock &amp; Door Dwell</option>
+            <option value="kitchen">Central Kitchen / QSR — FSSAI Hygiene &amp; Queue</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Add Camera to Matrix</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="50%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g stroke="#1e293b" stroke-width="1" opacity="0.55">
+    <path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200M0 540H1200"/>
+    <path d="M120 0V630M240 0V630M360 0V630M480 0V630M600 0V630M720 0V630M840 0V630M960 0V630M1080 0V630"/>
+  </g>
+  <rect x="72" y="70" width="380" height="42" rx="21" fill="#172554" stroke="#3b82f6" stroke-width="1.5"/>
+  <circle cx="98" cy="91" r="6" fill="#10b981"/>
+  <text x="116" y="97" fill="#93c5fd" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">100% On-Premises · STQC Camera Ready</text>
+
+  <text x="72" y="215" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="66" font-weight="800">SentinelVision</text>
+  <text x="72" y="290" fill="url(#accent)" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="700">Audit-Grade On-Prem AI for Existing CCTV</text>
+  <text x="72" y="352" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="26">Gate &amp; Weighbridge ANPR · Factory EHS · Pharma GMP · Warehouses · Central Kitchens</text>
+
+  <g transform="translate(72, 420)">
+    <rect width="245" height="115" rx="12" fill="#0f172a" stroke="#334155"/>
+    <text x="20" y="48" fill="#38bdf8" font-family="monospace" font-size="30" font-weight="800">₹0</text>
+    <text x="20" y="84" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="18">Camera Replacement</text>
+
+    <rect x="270" width="245" height="115" rx="12" fill="#0f172a" stroke="#334155"/>
+    <text x="290" y="48" fill="#10b981" font-family="monospace" font-size="30" font-weight="800">SHA-256</text>
+    <text x="290" y="84" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="18">Hash-Chained Audit</text>
+
+    <rect x="540" width="245" height="115" rx="12" fill="#0f172a" stroke="#334155"/>
+    <text x="560" y="48" fill="#f59e0b" font-family="monospace" font-size="30" font-weight="800">30-Day</text>
+    <text x="560" y="84" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="18">Camera Uptime Proof</text>
+
+    <rect x="810" width="245" height="115" rx="12" fill="#0f172a" stroke="#334155"/>
+    <text x="830" y="48" fill="#60a5fa" font-family="monospace" font-size="30" font-weight="800">1 RTSP</text>
+    <text x="830" y="84" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="18">Zero NVR Overload</text>
+  </g>
+</svg>

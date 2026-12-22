@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://keval69kev.github.io/sentinelvision/sitemap.xml
