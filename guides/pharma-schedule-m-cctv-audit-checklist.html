@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CDSCO Revised Schedule M &amp; USFDA 21 CFR Part 11 CCTV Audit Checklist (ALCOA+ India 2026)</title>
+  <meta name="description" content="Free printable 12-point pharmaceutical CCTV data integrity checklist for CDSCO Revised Schedule M, USFDA 21 CFR Part 11 &amp; EU Annex 11 inspections. Covers SHA-256 tamper-evident audit logs, camera uptime proof, OT-VLAN isolation &amp; RBAC.">
+  <meta name="keywords" content="CDSCO Schedule M CCTV audit checklist, 21 CFR Part 11 CCTV data integrity India, ALCOA+ video surveillance pharma, EU Annex 11 cleanroom CCTV compliance, pharma QA CCTV URS checklist Gujarat Hyderabad">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sentinelvision.in/guides/pharma-schedule-m-cctv-audit-checklist.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Pharma GMP CCTV Audit Checklist (Schedule M &amp; 21 CFR Part 11)">
+  <meta property="og:description" content="Interactive &amp; printable 12-point ALCOA+ CCTV compliance self-assessment for Indian pharmaceutical QA &amp; IT teams.">
+  <meta property="og:url" content="https://sentinelvision.in/guides/pharma-schedule-m-cctv-audit-checklist.html">
+  <meta property="og:image" content="https://sentinelvision.in/assets/pharma-cleanroom-gmp.jpg">
+  <link rel="stylesheet" href="../css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sentinelvision.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://sentinelvision.in/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Pharma Schedule M CCTV Audit Checklist", "item": "https://sentinelvision.in/guides/pharma-schedule-m-cctv-audit-checklist.html" }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "CDSCO Revised Schedule M & 21 CFR Part 11 CCTV Data Integrity Checklist (ALCOA+)",
+        "author": { "@type": "Organization", "name": "SentinelVision" },
+        "publisher": { "@type": "Organization", "name": "SentinelVision", "url": "https://sentinelvision.in/" },
+        "datePublished": "2026-12-22",
+        "dateModified": "2026-12-22"
+      }
+    ]
+  }
+  </script>
+  <style>
+    .chk-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 18px;
+      background: #fff;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+    .chk-row input { width: 18px; height: 18px; margin-top: 3px; accent-color: #0a0e17; flex-shrink: 0; }
+    .chk-row.checked { background: #f8faff; border-color: #b2ddff; }
+    @media print {
+      .navbar, .footer, .no-print { display: none !important; }
+      body { background: #fff !important; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </span>
+        <span>SentinelVision</span>
+      </a>
+      <div class="nav-links">
+        <a href="../solutions/pharma-gmp-compliance.html" class="nav-link">Pharma GMP</a>
+        <a href="index.html" class="nav-link active">Guides</a>
+        <a href="../stqc-camera-compatibility.html" class="nav-link">STQC Cameras</a>
+        <a href="../index.html#pricing" class="nav-link">Pricing</a>
+      </div>
+      <div class="nav-actions">
+        <button type="button" onclick="window.print()" class="btn btn-outline btn-sm hide-mobile">Print / Save PDF</button>
+        <a href="../solutions/pharma-gmp-compliance.html#gmp-audit" class="btn btn-primary btn-sm">Schedule QA Walkthrough</a>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="../index.html">Home</a>
+      <a href="index.html">All Engineering Guides</a>
+      <a href="../solutions/pharma-gmp-compliance.html">Pharma GMP Solution</a>
+      <a href="cp-plus-prama-rtsp-nvr-guide.html">CP Plus RTSP Guide</a>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a> <span>/</span> <a href="index.html">Guides</a> <span>/</span> <span>Pharma Schedule M CCTV Audit Checklist</span>
+        </nav>
+        <div class="eyebrow">For Pharmaceutical QA Heads &amp; Plant IT · ALCOA+ Readiness</div>
+        <h1 class="page-title">CDSCO Revised Schedule M &amp; 21 CFR Part 11 CCTV Audit Checklist.</h1>
+        <p class="hero-subtitle">Use this 12-point self-assessment before your next CDSCO, WHO-GMP, EU-GMP, or USFDA inspection whenever CCTV events or cleanroom monitoring records feed deviation or CAPA workflows.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container">
+        <!-- Interactive Readiness Score Bar -->
+        <div class="card" style="background:var(--bg-obsidian);color:#fff;margin-bottom:24px;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
+          <div>
+            <div class="mono" style="font-size:11px;color:#7da8ff;text-transform:uppercase;">Live Plant Self-Assessment Score</div>
+            <div id="qaScoreText" class="mono" style="font-size:26px;font-weight:700;margin-top:4px;">0 / 12 Controls Verified</div>
+            <div id="qaGapHint" style="font-size:13px;color:#98a2b3;margin-top:4px;">Tick each control your current CCTV / VMS infrastructure enforces today.</div>
+          </div>
+          <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" onclick="window.print()" class="btn btn-secondary btn-sm">Print / Save Checklist PDF</button>
+            <a href="../solutions/pharma-gmp-compliance.html#gmp-audit" class="btn btn-primary btn-sm">Review Gaps With SentinelVision</a>
+          </div>
+        </div>
+
+        <div id="checklistItems" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+        <div class="founding-banner no-print" style="margin-top:34px;">
+          <div style="max-width:720px;">
+            <div class="eyebrow" style="margin-bottom:6px;">Close Every Red Gap Without Replacing Your Cameras</div>
+            <h3 style="font-family:var(--font-display);font-size:20px;margin-bottom:6px;">SentinelVision ships all 12 controls out of the box—inside your OT VLAN.</h3>
+            <p style="font-size:14px;color:var(--ink-600);">SHA-256 hash-chained audit logs with hourly cryptographic anchors, 30-day second-by-second ClickHouse camera uptime proof, 4-role RBAC, AES-GCM per-camera credentials, and QA HITL deviation sign-off.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="../solutions/pharma-gmp-compliance.html#gmp-audit" class="btn btn-primary">Schedule QA Walkthrough</a>
+            <a href="#" data-wa="Hi SentinelVision, I just reviewed your Pharma Schedule M CCTV checklist and want a QA walkthrough of your SHA-256 audit & uptime console." class="btn btn-whatsapp">WhatsApp Engineering</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 SentinelVision · <a href="index.html" style="text-decoration:underline;">All Guides</a> · <a href="../index.html" style="text-decoration:underline;">Home</a></span>
+        <span class="mono">Pharmaceutical GMP On-Premises Video Intelligence · India</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    (function () {
+      const ITEMS = [
+        { k: 'ALCOA · Attributable', t: 'Individual Named User Accounts (No Shared "admin" Login)', d: 'Every operator, QA reviewer, and security guard signs in with a unique account; shared NVR passwords fail audit attribution.' },
+        { k: 'ALCOA · Attributable', t: 'Immediate Session Revocation on Role Change or Exit', d: 'Auth tokens re-check user active status and role against the database on every request so revoked accounts lose access instantly.' },
+        { k: 'ALCOA · Tamper-Evident', t: 'Append-Only Cryptographic Audit Trail (SHA-256 Hash Chain)', d: 'All alert verdicts, policy changes, live-view requests, and credential reads are hash-chained with periodic anchors so silent deletion is detectable.' },
+        { k: 'ALCOA · Contemporaneous', t: 'PTS & NTP Synchronized Timestamps Across Every Camera', d: 'Event timestamps derive from synchronized stream PTS clocks—never drifting camera wall clocks or delayed frame-arrival time.' },
+        { k: 'ALCOA · Complete', t: 'Provable Continuous Camera Uptime History (30+ Days)', d: 'Automated per-second telemetry proves dispensing, packaging, and cleanroom cameras remained online throughout batch execution—and flags drops immediately.' },
+        { k: 'Part 11 · Access Control', t: 'Role-Based Access Control (Viewer / Operator / Admin / Superadmin)', d: 'Read-only auditors and QA viewers cannot alter retention policies, alert rules, camera configurations, or delete evidence.' },
+        { k: 'Part 11 · Security', t: 'Encrypted Camera Credentials (Never Plaintext in URLs)', d: 'RTSP credentials are stored encrypted at rest (AES-GCM) and never exposed in browser URLs, API camera listings, or log files.' },
+        { k: 'Data Residency', t: '100% On-Premises OT-VLAN Deployment (Zero Cloud Video)', d: 'Raw cleanroom and dispensing footage never leaves the plant network, protecting proprietary processes and DPDP compliance.' },
+        { k: 'QA Workflow', t: 'Human-in-the-Loop (HITL) Deviation Sign-Off With Disposition', d: 'Gowning or access deviations capture timestamped evidence crops, operator claim/review timestamps, and mandatory closure disposition notes.' },
+        { k: 'Retention Governance', t: 'Automated Retention & Legal-Hold Separation', d: 'Routine sightings purge on defined schedules while deviation-linked evidence is exempt from automated deletion.' },
+        { k: 'Privacy & Ethics', t: 'Zone-Scoped Analytics With Facial Recognition Disabled by Default', d: 'Per-zone policy switches govern airlocks, dispensing bays, and perimeter gates independently without biometric employee tracking.' },
+        { k: 'Hardware Resilience', t: 'Single-Session RTSP/TCP Ingest Without Overloading Plant NVRs', d: 'Analytics pulls strictly 1 TCP stream per camera so existing validated NVR recording continues uninterrupted.' }
+      ];
+
+      const host = document.getElementById('checklistItems');
+      const scoreEl = document.getElementById('qaScoreText');
+      const hintEl = document.getElementById('qaGapHint');
+
+      ITEMS.forEach((it, idx) => {
+        const label = document.createElement('label');
+        label.className = 'chk-row';
+        label.innerHTML = `
+          <input type="checkbox" data-idx="${idx}">
+          <div>
+            <div class="mono" style="font-size:11px;color:var(--signal-blue);font-weight:600;margin-bottom:3px;">${String(idx + 1).padStart(2, '0')} · ${it.k}</div>
+            <div style="font-weight:700;font-size:15px;color:var(--ink-950);margin-bottom:3px;">${it.t}</div>
+            <div style="font-size:13.5px;color:var(--ink-600);">${it.d}</div>
+          </div>
+        `;
+        host.appendChild(label);
+      });
+
+      function recalc() {
+        const boxes = host.querySelectorAll('input[type="checkbox"]');
+        let n = 0;
+        boxes.forEach((b) => {
+          b.closest('.chk-row').classList.toggle('checked', b.checked);
+          if (b.checked) n++;
+        });
+        scoreEl.textContent = `${n} / ${ITEMS.length} Controls Verified`;
+        hintEl.textContent = n === ITEMS.length
+          ? 'Strong inspection posture — print this record for your internal QA readiness binder.'
+          : `${ITEMS.length - n} gap(s) remaining. SentinelVision closes all ${ITEMS.length} controls on-premises over your existing cameras.`;
+      }
+
+      host.addEventListener('change', recalc);
+      recalc();
+    })();
+  </script>
+</body>
+</html>

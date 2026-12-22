@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CP Plus, Prama, Sparsh, Matrix &amp; Hikvision RTSP URL Format &amp; NVR Session Limit Guide (India 2026)</title>
+  <meta name="description" content="Complete RTSP URL reference and local URL builder for CP Plus, Prama, Sparsh, Matrix Comsec, Hikvision, Dahua &amp; Uniview cameras in India. Fix NVR 4–8 session crashes, H.265 decode artifacts, and UDP corruption using RTSP over TCP.">
+  <meta name="keywords" content="CP Plus RTSP URL format, Prama RTSP URL, Hikvision RTSP stream URL, Matrix Comsec RTSP URL, Sparsh CCTV RTSP, NVR max RTSP connections crash, RTSP over TCP vs UDP CCTV, STQC CCTV ONVIF guide India">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sentinelvision.in/guides/cp-plus-prama-rtsp-nvr-guide.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="CP Plus, Prama, Sparsh &amp; Hikvision RTSP URL &amp; NVR Guide (India 2026)">
+  <meta property="og:description" content="Copy-paste RTSP paths, local RTSP URL builder, TCP vs UDP rules, and why NVRs crash past 4–8 streams.">
+  <meta property="og:url" content="https://sentinelvision.in/guides/cp-plus-prama-rtsp-nvr-guide.html">
+  <meta property="og:image" content="https://sentinelvision.in/assets/edge-box-hardware.jpg">
+  <link rel="stylesheet" href="../css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sentinelvision.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://sentinelvision.in/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "CP Plus & Prama RTSP URL Guide", "item": "https://sentinelvision.in/guides/cp-plus-prama-rtsp-nvr-guide.html" }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "CP Plus, Prama, Sparsh, Matrix & Hikvision RTSP URL Formats & NVR Session Cap Guide",
+        "author": { "@type": "Organization", "name": "SentinelVision" },
+        "publisher": { "@type": "Organization", "name": "SentinelVision", "url": "https://sentinelvision.in/" },
+        "datePublished": "2026-12-22",
+        "dateModified": "2026-12-22",
+        "description": "Field reference for pulling stable RTSP/TCP streams from Indian STQC-certified and legacy IP cameras without exhausting NVR connection caps."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the standard CP Plus IP camera and NVR RTSP URL format?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most CP Plus IP cameras and NVRs use rtsp://IP:554/cam/realmonitor?channel=1&subtype=0 for the main stream and subtype=1 for the sub-stream (replace channel=1 with the NVR channel number)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does my CP Plus or Hikvision NVR freeze when multiple PCs or AI tools connect?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Many commercial cameras and NVRs hard-cap concurrent RTSP sessions at 4 to 8 streams. Opening separate sessions for live monitoring, recording, and AI analytics exhausts the NVR. Use a single upstream RTSP/TCP pull with an internal WebRTC/RTSP relay like MediaMTX to fan out streams safely."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </span>
+        <span>SentinelVision</span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html#solutions" class="nav-link">Solutions</a>
+        <a href="../stqc-camera-compatibility.html" class="nav-link">STQC Cameras</a>
+        <a href="index.html" class="nav-link active">Guides</a>
+        <a href="../partners.html" class="nav-link">Integrators</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../partners.html" class="btn btn-outline btn-sm hide-mobile">Integrator Partner Program</a>
+        <a href="../index.html#clip-audit" class="btn btn-primary btn-sm">Free 2-Min Clip Audit</a>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="../index.html">Home</a>
+      <a href="index.html">All Engineering Guides</a>
+      <a href="pharma-schedule-m-cctv-audit-checklist.html">Pharma Schedule M Checklist</a>
+      <a href="weighbridge-anpr-camera-placement-india.html">Weighbridge ANPR Guide</a>
+      <a href="../partners.html">CCTV Integrators</a>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a> <span>/</span> <a href="index.html">Guides</a> <span>/</span> <span>CP Plus &amp; Prama RTSP URL Guide</span>
+        </nav>
+        <div class="eyebrow">Field Reference · CCTV System Integrators &amp; Plant IT</div>
+        <h1 class="page-title">CP Plus, Prama, Sparsh, Matrix &amp; Hikvision RTSP URL &amp; NVR Session Guide.</h1>
+        <p class="hero-subtitle">Exact RTSP paths for Indian STQC-certified and legacy IP cameras, an offline RTSP URL builder, and the 4 transport rules that stop industrial NVRs from freezing when adding AI analytics.</p>
+      </div>
+    </header>
+
+    <!-- RTSP URL Master Table -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Verified Indian Brand Formats</div>
+          <h2 class="section-title">Standard RTSP Stream Paths (Main &amp; Sub-Stream)</h2>
+          <p class="section-desc">Always authenticate via RTSP Digest/Basic at connect time rather than hardcoding passwords inside shared URLs or config files.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Brand (STQC / Legacy)</th>
+                <th>Main Stream Path (Evidence / ANPR)</th>
+                <th>Sub-Stream Path (Low-Cost Detection)</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CP Plus</strong> <span class="tag tag-live" style="margin-left:4px;">STQC</span></td>
+                <td class="mono" style="font-size:12px;">rtsp://IP:554/cam/realmonitor?channel=1&amp;subtype=0</td>
+                <td class="mono" style="font-size:12px;">rtsp://IP:554/cam/realmonitor?channel=1&amp;subtype=1</td>
+                <td>Works across Orange/Indigo NVRs &amp; IP cams; increment <code>channel=</code> for NVR ports.</td>
+              </tr>
+              <tr>
+                <td><strong>Prama / Hikvision</strong> <span class="tag tag-live" style="margin-left:4px;">STQC</span></td>
+                <td class="mono" style="font-size:12px;">rtsp://IP:554/Streaming/Channels/101</td>
+                <td class="mono" style="font-size:12px;">rtsp://IP:554/Streaming/Channels/102</td>
+                <td>Channel N main = <code>N01</code>, sub = <code>N02</code> (e.g., Ch 4 main = <code>401</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Dahua</strong></td>
+                <td class="mono" style="font-size:12px;">rtsp://IP:554/cam/realmonitor?channel=1&amp;subtype=0</td>
+                <td class="mono" style="font-size:12px;">rtsp://IP:554/cam/realmonitor?channel=1&amp;subtype=1</td>
+                <td>Same Dahua/CP Plus URI syntax; enable ONVIF user separately if locked.</td>
+              </tr>
+              <tr>
+                <td><strong>Sparsh CCTV</strong> <span class="tag tag-live" style="margin-left:4px;">STQC</span></td>
+                <td class="mono" style="font-size:12px;">rtsp://IP:554/live/ch00_0</td>
+                <td class="mono" style="font-size:12px;">rtsp://IP:554/live/ch00_1</td>
+                <td>Model-dependent; also queryable via ONVIF Profile S <code>GetStreamUri</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Matrix Comsec</strong> <span class="tag tag-live" style="margin-left:4px;">STQC</span></td>
+                <td class="mono" style="font-size:12px;">rtsp://IP:554/live/0/MAIN</td>
+                <td class="mono" style="font-size:12px;">rtsp://IP:554/live/0/SUB</td>
+                <td>SATATYA IP cams &amp; NVRs also support standard ONVIF discovery.</td>
+              </tr>
+              <tr>
+                <td><strong>Uniview (UNV)</strong></td>
+                <td class="mono" style="font-size:12px;">rtsp://IP:554/unicast/c1/s0/live</td>
+                <td class="mono" style="font-size:12px;">rtsp://IP:554/unicast/c1/s1/live</td>
+                <td><code>c1</code> = channel 1; <code>s0</code> = main, <code>s1</code> = sub-stream.</td>
+              </tr>
+              <tr>
+                <td><strong>Axis Communications</strong></td>
+                <td class="mono" style="font-size:12px;">rtsp://IP:554/axis-media/media.amp</td>
+                <td class="mono" style="font-size:12px;">rtsp://IP:554/axis-media/media.amp?resolution=640x360</td>
+                <td>Clean H.264/H.265 RTP pacing; reliable TCP support.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Local Client-Side RTSP URL & ffprobe Test Builder -->
+        <div class="card" style="margin-top:28px;">
+          <div class="card-index"><span>FREE UTILITY · RUNS 100% LOCALLY IN YOUR BROWSER</span></div>
+          <h3 class="card-title">Instant RTSP URL &amp; <code>ffprobe</code> Diagnostics Command Builder</h3>
+          <p class="card-desc">Select brand, IP, and channel to generate a clean RTSP URL and a safe TCP test command for VLC or <code>ffprobe</code> (nothing leaves your browser).</p>
+
+          <div class="grid-4" style="gap:12px;margin-bottom:16px;">
+            <div>
+              <label class="form-label" for="rtspBrand">Camera / NVR Brand</label>
+              <select id="rtspBrand" class="form-select">
+                <option value="cpplus">CP Plus / Dahua</option>
+                <option value="prama">Prama / Hikvision</option>
+                <option value="matrix">Matrix Comsec</option>
+                <option value="sparsh">Sparsh CCTV</option>
+                <option value="unv">Uniview (UNV)</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="rtspIp">Camera / NVR IP</label>
+              <input id="rtspIp" type="text" class="form-input mono" value="192.168.1.108">
+            </div>
+            <div>
+              <label class="form-label" for="rtspCh">Channel #</label>
+              <input id="rtspCh" type="number" min="1" max="64" class="form-input mono" value="1">
+            </div>
+            <div>
+              <label class="form-label" for="rtspStream">Stream Profile</label>
+              <select id="rtspStream" class="form-select">
+                <option value="main">Main Stream (ANPR / Evidence)</option>
+                <option value="sub">Sub-Stream (Overview / Low CPU)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="background:#0a0e17;color:#f8fafc;border-radius:8px;padding:16px;font-family:var(--font-mono);font-size:12.5px;display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+              <div><span style="color:#7da8ff;">RTSP URL:</span> <span id="rtspOutUrl">rtsp://192.168.1.108:554/cam/realmonitor?channel=1&amp;subtype=0</span></div>
+              <button type="button" id="copyRtspBtn" class="btn btn-primary btn-sm" style="background:#fff;color:#0a0e17;">Copy URL</button>
+            </div>
+            <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:10px;color:#d0d5dd;word-break:break-all;">
+              <span style="color:#75e0a7;">TCP Test Command:</span> <span id="rtspOutCmd">ffprobe -v error -rtsp_transport tcp -show_streams "rtsp://USER:PASS@192.168.1.108:554/cam/realmonitor?channel=1&amp;subtype=0"</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Field Engineering Rules -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Hard-Won Field Lessons</div>
+          <h2 class="section-title">4 rules that stop factory NVRs from crashing when you add AI.</h2>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-index"><span>RULE 01</span></div>
+            <h3 class="card-title">Never open more than 1 upstream RTSP session per camera</h3>
+            <p class="card-desc" style="margin-bottom:0;">Entry and mid-tier CP Plus, Dahua, and Hikvision NVRs often cap concurrent RTSP pulls at <strong>4 to 8 sessions</strong>. If 4 operators open a camera wall plus an AI box opens another pull, streams randomly drop with 453/503 errors. Pull strictly once into a relay (like MediaMTX) and fan out WebRTC/RTSP internally.</p>
+          </article>
+          <article class="card">
+            <div class="card-index"><span>RULE 02</span></div>
+            <h3 class="card-title">Force RTSP over TCP everywhere (never UDP across VLANs)</h3>
+            <p class="card-desc" style="margin-bottom:0;">UDP drops packets across industrial switches, fiber converters, and NAT bridges—producing grey smearing frames that AI models misread as PPE violations or garbage plates. Always set <code>rtsp_transport=tcp</code>.</p>
+          </article>
+          <article class="card">
+            <div class="card-index"><span>RULE 03</span></div>
+            <h3 class="card-title">Set a 2-second keyframe interval (GOP = 2 × FPS)</h3>
+            <p class="card-desc" style="margin-bottom:0;">Many factory cameras ship with 100–250 frame I-frame intervals (or smart-codec variable GOP). Browsers and WebRTC players wait for an IDR keyframe before painting frame 1—causing "connected, zero picture" black tiles. Set I-frame interval to 30 frames at 15 fps.</p>
+          </article>
+          <article class="card">
+            <div class="card-index"><span>RULE 04</span></div>
+            <h3 class="card-title">Separate join-time decode noise from real camera faults</h3>
+            <p class="card-desc" style="margin-bottom:0;">Joining a live H.264 or H.265/HEVC stream mid-GOP always triggers pre-IDR reference warnings until the first keyframe arrives. Good monitoring suppresses join-time noise while catching true disconnects, 401 auth failures, and stream stalls.</p>
+          </article>
+        </div>
+
+        <!-- Conversion Banner -->
+        <div class="founding-banner" style="margin-top:36px;">
+          <div style="max-width:720px;">
+            <div class="eyebrow" style="margin-bottom:6px;">For CCTV System Integrators &amp; Plant IT</div>
+            <h3 style="font-family:var(--font-display);font-size:20px;margin-bottom:6px;">Want plug-and-play AI over these exact cameras without NVR crashes?</h3>
+            <p style="font-size:14px;color:var(--ink-600);">SentinelVision enforces all 4 rules automatically—1 RTSP/TCP pull per camera, MediaMTX WebRTC live wall, 30-day ClickHouse uptime proof, and <strong>25–30% lifetime recurring AMC share</strong> for certified CCTV integrators.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="../partners.html" class="btn btn-primary">Integrator Partner Program</a>
+            <a href="../index.html#clip-audit" class="btn btn-secondary">Free 2-Min Clip Audit</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 SentinelVision · <a href="index.html" style="text-decoration:underline;">All Guides</a> · <a href="../index.html" style="text-decoration:underline;">Home</a></span>
+        <span class="mono">CP Plus / Prama / Sparsh / Matrix / Hikvision On-Prem AI</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    (function () {
+      const brand = document.getElementById('rtspBrand');
+      const ip = document.getElementById('rtspIp');
+      const ch = document.getElementById('rtspCh');
+      const st = document.getElementById('rtspStream');
+      const outUrl = document.getElementById('rtspOutUrl');
+      const outCmd = document.getElementById('rtspOutCmd');
+      const copyBtn = document.getElementById('copyRtspBtn');
+
+      function update() {
+        const host = (ip.value.trim() || '192.168.1.108');
+        const c = Math.max(1, parseInt(ch.value, 10) || 1);
+        const isMain = st.value === 'main';
+        let path = `/cam/realmonitor?channel=${c}&subtype=${isMain ? 0 : 1}`;
+        if (brand.value === 'prama') path = `/Streaming/Channels/${c}0${isMain ? 1 : 2}`;
+        else if (brand.value === 'matrix') path = `/live/${c - 1}/${isMain ? 'MAIN' : 'SUB'}`;
+        else if (brand.value === 'sparsh') path = `/live/ch0${c - 1}_${isMain ? 0 : 1}`;
+        else if (brand.value === 'unv') path = `/unicast/c${c}/s${isMain ? 0 : 1}/live`;
+
+        const bare = `rtsp://${host}:554${path}`;
+        outUrl.textContent = bare;
+        outCmd.textContent = `ffprobe -v error -rtsp_transport tcp -show_streams "rtsp://USER:PASS@${host}:554${path}"`;
+      }
+
+      [brand, ip, ch, st].forEach(el => el.addEventListener('input', update));
+      [brand, st].forEach(el => el.addEventListener('change', update));
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(outUrl.textContent);
+        copyBtn.textContent = 'Copied';
+        setTimeout(() => { copyBtn.textContent = 'Copy URL'; }, 1600);
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>
